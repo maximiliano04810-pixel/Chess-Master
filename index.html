@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Master</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="hero">
+    <div class="brand">♞ CHESS MASTER</div>
+    <p>Piensa estratégicamente. Juega con inteligencia.</p>
+
+    <nav>
+      <button onclick="ver('juego')">♟ Tablero</button>
+      <button onclick="ver('campeones')">♛ Campeones</button>
+      <button onclick="ver('aperturas')">📚 Aperturas</button>
+      <button onclick="ver('retos')">⚡ Desafíos</button>
+      <button onclick="ver('perfil')">👤 Mi perfil</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="juego" class="pagina">
+      <h2>Tu tablero de batalla</h2>
+
+      <label for="dificultad">Dificultad de la computadora:</label>
+      <select id="dificultad">
+        <option value="facil">Fácil</option>
+        <option value="normal" selected>Normal</option>
+        <option value="dificil">Difícil</option>
+      </select>
+
+      <p id="estado">Preparando partida...</p>
+      <div id="board" class="board"></div>
+      <p id="historial">Partida nueva</p>
+
+      <div class="actions">
+        <button onclick="deshacer()">↶ Deshacer</button>
+        <button onclick="reiniciar()">⟳ Reiniciar</button>
+        <button id="btnSonido" onclick="cambiarSonido()">🔊 Sonido</button>
+      </div>
+
+      <p class="hint">
+        Juegas con blancas. Selecciona una pieza y luego su destino.
+        La computadora juega con negras.
+      </p>
+    </section>
+
+    <section id="campeones" class="pagina" hidden>
+      <h2>Salón de la fama</h2>
+      <p>Haz clic en una tarjeta para descubrir la historia de cada campeón.</p>
+      <input id="busqueda" placeholder="Buscar un campeón..."
+        oninput="filtrar(this.value)">
+      <div id="tarjetas" class="cards"></div>
+    </section>
+
+    <section id="aperturas" class="pagina" hidden>
+      <h2>Academia de aperturas</h2>
+      <p>Aprende los primeros movimientos de grandes partidas.</p>
+
+      <div class="lesson">
+        <h3 id="nombreApertura">Apertura Italiana</h3>
+        <p id="detalleApertura"></p>
+        <div id="movimientos"></div>
+
+        <button onclick="siguienteApertura()">Siguiente lección →</button>
+
+        <div class="practica-apertura">
+          <h3>♟️ Practica la apertura</h3>
+          <p id="instruccionPractica">
+            Pulsa «Comenzar práctica» para iniciar.
+          </p>
+
+          <div id="tableroPractica" class="board"></div>
+          <p id="estadoPractica">Esperando para comenzar...</p>
+
+          <div class="actions">
+            <button onclick="comenzarPractica()">▶ Comenzar práctica</button>
+            <button onclick="reiniciarPractica()">⟳ Reiniciar práctica</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="retos" class="pagina" hidden>
+      <h2>Desafíos de ajedrez</h2>
+
+      <div class="lesson">
+        <span class="tag">RETO DE CONOCIMIENTOS</span>
+        <h3 id="pregunta"></h3>
+        <div id="opciones" class="answers"></div>
+        <p id="respuesta"></p>
+        <p id="puntuacion">Puntos: 0</p>
+        <button onclick="nuevoReto()">Siguiente reto →</button>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: PERFIL -->
+
+    <section id="perfil" class="pagina" hidden>
+      <h2>👤 Perfil del jugador</h2>
+      <p>Consulta tus estadísticas y tu progreso en Chess Master.</p>
+
+      <div class="perfil-grid">
+
+        <div class="elo-card">
+          <span class="tag">♟ ELO DE JUEGO</span>
+          <h1 id="eloJuego">1000</h1>
+          <h3 id="rangoJuego">Intermedio</h3>
+          <p>Tu habilidad jugando partidas contra la computadora.</p>
+        </div>
+
+        <div class="elo-card">
+          <span class="tag">📚 ELO DE CONOCIMIENTO</span>
+          <h1 id="eloConocimiento">1000</h1>
+          <h3 id="rangoConocimiento">Intermedio</h3>
+          <p>Tu conocimiento de aperturas y estrategias.</p>
+        </div>
+
+      </div>
+
+      <h3>📊 Estadísticas personales</h3>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <strong id="partidasGanadas">0</strong>
+          <span>Partidas ganadas</span>
+        </div>
+
+        <div class="stat">
+          <strong id="partidasPerdidas">0</strong>
+          <span>Partidas perdidas</span>
+        </div>
+
+        <div class="stat">
+          <strong id="partidasTablas">0</strong>
+          <span>Partidas tablas</span>
+        </div>
+
+        <div class="stat">
+          <strong id="retosCorrectos">0</strong>
+          <span>Retos acertados</span>
+        </div>
+
+        <div class="stat">
+          <strong id="aperturasCompletadas">0</strong>
+          <span>Aperturas completadas</span>
+        </div>
+      </div>
+
+      <p class="hint">
+        Tu progreso se guarda automáticamente en este navegador.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    CHESS MASTER · Aprende. Practica. Conquista.
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
